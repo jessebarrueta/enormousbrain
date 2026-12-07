@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "buildCommand": "npm run build",
+  "installCommand": "",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/cha-ching/invite/:code([A-Za-z0-9_-]+)",

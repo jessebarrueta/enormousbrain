@@ -32,9 +32,18 @@ proxy routes are managed separately from `vercel.json`; in particular,
 `/lil-bot/(.*)` points to `https://lil-bot.vercel.app/$1`. Do not replace those
 routes or deploy a historical homepage while restoring this repository.
 
-The historical webpack configuration is retained for provenance. Check its asset
-copy list before using it for a new deployment: the published site also includes
-`js/studio.js` and `sitemap.xml`.
+## Build and deploy
+
+Run `npm run build` to copy the browser-ready website source into `dist/`. This
+build uses only Node.js and requires no dependency installation. It includes the
+shared `js/studio.js`, sitemap, Janine page, and nested static assets without
+rebundling the recovered production JavaScript.
+
+`vercel.json` selects this build and `dist/` as its output. Use the existing
+`enormousbrain` Vercel project with this repository's `main` branch so its domains
+and project-level proxy routes stay attached to the same project.
+
+The historical webpack build remains available as `npm run build:webpack`.
 
 ## Personal repository copy
 

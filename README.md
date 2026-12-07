@@ -1,5 +1,7 @@
 # Enormous Brain website
 
+Active source repository: https://github.com/jessebarrueta/enormousbrain.
+
 This repository contains the main portfolio, its shared styles, the Janine page,
 and their existing assets and downloads.
 
@@ -7,7 +9,7 @@ and their existing assets and downloads.
 
 | Project | Repository and branch |
 | --- | --- |
-| Main website and Janine page | `enormousbrain/enormousbrain` |
+| Main website and Janine page | `jessebarrueta/enormousbrain`, `main` |
 | Lil-Bot and Robot Studio | `jessebarrueta/lil-bot`, `main` |
 | Amp Playground and native plugins | `jessebarrueta/lil-bot`, `feat/amp-native-plugin` |
 | Vocal Playground and Studio plugins | `jessebarrueta/lil-bot`, `feat/vocal-playground-studio` |
@@ -33,3 +35,15 @@ routes or deploy a historical homepage while restoring this repository.
 The historical webpack configuration is retained for provenance. Check its asset
 copy list before using it for a new deployment: the published site also includes
 `js/studio.js` and `sitemap.xml`.
+
+## Personal repository copy
+
+This repository was copied from `enormousbrain/enormousbrain` into Jesse's personal
+account so the existing GitHub connector can write to it. The organization repository
+remains intact as the upstream. The recovered changes were replayed in their original
+order with identical Git trees; commit messages retain their original commit IDs.
+The exact original history is also retained in the verified bundle at
+https://github.com/jessebarrueta/lil-bot/tree/sync/enormousbrain-website-2026-12-06/deployment/enormousbrain/recovery.
+
+Creating this personal copy does not change the existing Vercel deployment, domains,
+or project-level proxy routes.

@@ -8,6 +8,8 @@ module.exports = merge(common, {
   plugins: [
     new HtmlWebpackPlugin({
       template: './index.html',
+      // The template loads the app after jQuery; avoid initializing it twice.
+      inject: false,
     }),
     new CopyPlugin({
       patterns: [

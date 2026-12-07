@@ -1,5 +1,5 @@
 /* Current experiments extend the existing portfolio's typography and surfaces. */
-.hero-intro { max-width: 490px; }
+.hero-intro { max-width: 540px; }
 .eyebrow {
   color: #69696e;
   font-size: 11px;
@@ -50,4 +50,27 @@ a:focus-visible, [role="button"]:focus-visible, summary:focus-visible { outline:
   .interests-block { padding: 24px; }
   .project-status { font-size: 10px; }
   .hero-intro { max-width: 420px; }
+}
+
+/* Selected work uses the portfolio's existing surfaces and type scale. */
+.selected-work-header { padding: 28px 32px; }
+.selected-project { padding: 28px 32px 32px; }
+.selected-project + .selected-project { border-top: 1px solid var(--grey-8); }
+.selected-project-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.project-context { color: #69696e; font-size: 12px; line-height: 1.5; }
+.selected-project-topline .project-status { flex-shrink: 0; }
+.selected-project h3 { font-size: 26px; line-height: 1.25; margin: 0; }
+.selected-project-lede { color: #35353c; font-size: 16px; margin: 8px 0 16px; }
+.selected-project > p:not(.selected-project-lede) { font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
+.selected-project-facts { font-size: 14px; line-height: 1.65; padding-left: 19px; margin: 18px 0; }
+.selected-project-facts li + li { margin-top: 7px; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 7px 10px; margin-top: 20px; }
+.project-stack span { color: #5c6562; background: #f3f6f4; border-radius: 5px; font-size: 11px; line-height: 1.5; padding: 5px 8px; }
+.selected-project .project-link { margin-top: 20px; }
+.engineering-practice { border-top: 1px solid var(--grey-8); padding-top: 24px; }
+.engineering-practice p { line-height: 1.65; }
+@media (max-width: 767px) {
+  .selected-work-header, .selected-project { padding: 24px; }
+  .selected-project-topline { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+  .selected-project h3 { font-size: 24px; }
 }

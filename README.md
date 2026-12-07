@@ -11,8 +11,9 @@ and their existing assets and downloads.
 | --- | --- |
 | Main website and Janine page | `jessebarrueta/enormousbrain`, `main` |
 | Lil-Bot and Robot Studio | `jessebarrueta/lil-bot`, `main` |
-| Amp Playground and native plugins | `jessebarrueta/lil-bot`, `feat/amp-native-plugin` |
-| Vocal Playground and Studio plugins | `jessebarrueta/lil-bot`, `feat/vocal-playground-studio` |
+| Amp Playground, Vocal Studio, QUAD interest form, and plug-in download pages | `jessebarrueta/lil-bot`, `main` |
+| Native Amp plugins | `jessebarrueta/lil-bot`, `feat/amp-native-plugin` |
+| Native Vocal Studio plugins | `jessebarrueta/lil-bot`, `feat/vocal-playground-studio` |
 | Vocal Studio for iPhone | `jessebarrueta/lil-bot`, `feat/vocal-iphone` |
 | Rover / Singing Friend | `jessebarrueta/singing-ai-friend`, `main` |
 | Rover / Singing Friend backend | `jessebarrueta/talking-box`, `main` |
@@ -44,6 +45,11 @@ rebundling the recovered production JavaScript.
 and project-level proxy routes stay attached to the same project.
 
 The historical webpack build remains available as `npm run build:webpack`.
+
+The homepage plug-in preview is stored locally at
+`img/projects/amp-playground-live-alpha5.png` so a separate Lil-Bot deployment
+cannot remove the image. Plug-in downloads and the QUAD interest form still use
+the `/lil-bot/` project routes.
 
 ## Personal repository copy
 

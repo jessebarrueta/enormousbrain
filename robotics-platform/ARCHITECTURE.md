@@ -21,3 +21,6 @@ Telemetry -> recording -> calibration/training/evaluation -> versioned artifact.
 
 ## Contract evolution
 Treat unknown major versions and unknown channel IDs as invalid. The initial exact version is 0.1.0; additive or breaking changes require explicit migration and tests. No hidden defaults for bounds or units.
+
+## Reference catalog
+See [REFERENCES.md](REFERENCES.md) for the staged MOZI and Sesame research candidates, artifact provenance requirements, and integration decisions.

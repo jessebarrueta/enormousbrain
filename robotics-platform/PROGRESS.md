@@ -28,3 +28,6 @@ The Node test file itself has NOT been executed in Node or CI. No hardware or ph
 
 ### Progress convention
 Use dated entries with status, deliverables, test commands/results, blockers, decisions, next actions, and source/PR references. Never report a milestone accepted without its gate passing. Record changes to acceptance criteria explicitly.
+
+## 2026-12-09 — Sesame reference review
+Added [REFERENCES.md](REFERENCES.md) with Dorian Todd's Sesame hardware, Studio, simulator, ML, companion app, Fridge Tank, Auto Producer and Fly Brain Bridge. Mapped candidate work to milestones 02–09 and recorded the review limits. No runtime or contract changes; Stage 01 remains in progress. Public documentation/README review only; no upstream code or assets imported, simulator inaccessible in review. Next: inspect pinned source and licenses when each milestone starts.

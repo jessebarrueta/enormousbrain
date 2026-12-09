@@ -19,5 +19,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/organism",
+      "destination": "https://organism-eight.vercel.app/",
+      "permanent": false
+    }
   ]
 }

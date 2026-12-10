@@ -37,26 +37,6 @@
       "source": "/organism",
       "destination": "https://organism-eight.vercel.app/",
       "permanent": false
-    },
-    {
-      "source": "/amp-playground",
-      "destination": "/amp-playground/",
-      "permanent": true
-    },
-    {
-      "source": "/amp-playground/downloads",
-      "destination": "/amp-playground/downloads/",
-      "permanent": true
-    },
-    {
-      "source": "/vocal-playground",
-      "destination": "/vocal-playground/",
-      "permanent": true
-    },
-    {
-      "source": "/amps",
-      "destination": "/amps/",
-      "permanent": true
     }
   ]
 }

@@ -5,6 +5,9 @@ Active source repository: https://github.com/jessebarrueta/enormousbrain.
 This repository contains the main portfolio, its shared styles, the Janine page,
 and their existing assets and downloads.
 
+See [project identity and navigation](docs/branding.md) for the shared header and
+canonical public project URLs.
+
 ## Related projects
 
 | Project | Repository and branch |

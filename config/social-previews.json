@@ -1,0 +1,101 @@
+[
+  {
+    "repo": "enormousbrain",
+    "files": ["index.html"],
+    "url": "https://enormousbrain.com/",
+    "title": "Enormous Brain — Jesse Barrueta",
+    "description": "Robots, audio instruments, and creative tools by Jesse Barrueta. Explore Lil Bot, Rover, Amp Playground, Vocal Playground, and Organism.",
+    "image": "/img/social/enormous-brain-20261210.jpg",
+    "width": 1240,
+    "height": 680,
+    "alt": "Jesse Barrueta's Enormous Brain portfolio, with his portrait and introduction to AI systems and creative tools."
+  },
+  {
+    "repo": "lil-bot",
+    "files": ["dist/index.html"],
+    "url": "https://enormousbrain.com/lil-bot/",
+    "title": "Lil Bot — Enormous Brain",
+    "description": "Small robot. Big character. Drive a six-servo walking robot in a physics playground, explore its mechanism, and build your own.",
+    "image": "/img/social/lil-bot-20261210.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Lil Bot's current Radio / 02 robot: a cream radio shell, orange dial, expressive eyes, and articulated walking legs on the studio grid."
+  },
+  {
+    "repo": "lil-bot",
+    "files": ["dist/order/index.html", "commerce/order.template.html"],
+    "url": "https://enormousbrain.com/lil-bot/order/",
+    "title": "Order a Lil Bot — Enormous Brain",
+    "description": "A little robot, built for you. Explore the small, hand-built, individually numbered Lil Bot edition from Enormous Brain.",
+    "image": "/img/social/lil-bot-order-20261210.jpg",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Lil Bot Radio / 01 appearance concept, with a cream body, charcoal face, ribbed sides, and orange accents. Final details may change."
+  },
+  {
+    "repo": "lil-bot",
+    "files": ["dist/amps/index.html"],
+    "url": "https://enormousbrain.com/amps/",
+    "title": "The amp collection — Enormous Brain",
+    "description": "Meet QUAD, DUO, and SUB: tactile amp and speaker concepts with a shared musical soul. Explore the designs and register interest in QUAD.",
+    "image": "/img/social/amp-collection-20261210.jpg",
+    "width": 1536,
+    "height": 1024,
+    "alt": "The QUAD, DUO, and SUB amplifier and speaker concepts, with cream cabinets, orange handles, and dark speaker grilles."
+  },
+  {
+    "repo": "lil-bot",
+    "files": ["dist/amps/playground/index.html"],
+    "url": "https://enormousbrain.com/amp-playground/",
+    "title": "Amp Playground — Enormous Brain",
+    "description": "Find your little wall of sound. Play a guitar riff, shape effects and synth tones, and blend between sounds in the interactive QUAD amp playground.",
+    "image": "/img/social/amp-playground-20261210.jpg",
+    "width": 1330,
+    "height": 700,
+    "alt": "The interactive QUAD amplifier in Amp Playground, with four speakers, an orange carry handle, five preset buttons, and a tone-blend slider."
+  },
+  {
+    "repo": "lil-bot",
+    "files": ["dist/amps/plugin-alpha/index.html"],
+    "url": "https://enormousbrain.com/amp-playground/downloads/",
+    "title": "Amp Playground plug-in downloads — Enormous Brain",
+    "description": "Bring Amp Playground into your DAW. Download the Live and Studio plug-in alphas with effects, synth voices, pitch correction, and two-tone blending.",
+    "image": "/img/social/amp-plugin-studio-alpha8.png",
+    "width": 1500,
+    "height": 1140,
+    "alt": "Amp Playground Studio alpha 8 showing five presets, A/B tone blending, pitch-correction controls, note keyboards, and a reorderable effect chain."
+  },
+  {
+    "repo": "lil-bot",
+    "files": ["dist/amps/vocals/index.html"],
+    "url": "https://enormousbrain.com/vocal-playground/",
+    "title": "Vocal Playground — Enormous Brain",
+    "description": "Your voice, a little otherworldly. Tune a recorded vocal, shape a synth or vocoder sound, and export a WAV from this small browser studio.",
+    "image": "/img/social/vocal-playground-20261210.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Vocal Playground Studio with The First Part vocal waveform, playback controls, five sound presets, tuning, and a synth and vocoder section."
+  },
+  {
+    "repo": "organism",
+    "files": ["web/index.html"],
+    "url": "https://enormousbrain.com/organism/",
+    "title": "Organism — Enormous Brain",
+    "description": "Sing with imaginary biology. Sculpt a physically simulated vocal tract, turn lyrics into melodies, and watch the voice take shape in a live CRT anatomy view.",
+    "image": "/img/projects/organism-vocal-anatomy-20261210.jpg",
+    "width": 738,
+    "height": 411,
+    "alt": "Organism's current green CRT vocal anatomy visualization: a 3D wireframe head, vocal tract, tongue, glottis, and live formant readings."
+  },
+  {
+    "repo": "singing-ai-friend",
+    "files": ["index.html"],
+    "url": "https://enormousbrain.com/singing-friend",
+    "title": "Rover — Enormous Brain",
+    "description": "Small robot. Big presence. Meet a wheeled companion in development: explore expressive motion, original songs, conversation, and two independent displays.",
+    "image": "/img/social/rover-20261210.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Rover in its current 3D studio: a cream wheeled robot with an orange dial, expressive eye display, and separate belly screen."
+  }
+]

@@ -5,6 +5,38 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/amp-playground/downloads",
+      "destination": "https://lil-bot.vercel.app/amp-playground/downloads/index.html"
+    },
+    {
+      "source": "/amp-playground/downloads/",
+      "destination": "https://lil-bot.vercel.app/amp-playground/downloads/index.html"
+    },
+    {
+      "source": "/amp-playground",
+      "destination": "https://lil-bot.vercel.app/amp-playground/index.html"
+    },
+    {
+      "source": "/amp-playground/",
+      "destination": "https://lil-bot.vercel.app/amp-playground/index.html"
+    },
+    {
+      "source": "/vocal-playground",
+      "destination": "https://lil-bot.vercel.app/vocal-playground/index.html"
+    },
+    {
+      "source": "/vocal-playground/",
+      "destination": "https://lil-bot.vercel.app/vocal-playground/index.html"
+    },
+    {
+      "source": "/amps",
+      "destination": "https://lil-bot.vercel.app/amps/index.html"
+    },
+    {
+      "source": "/amps/",
+      "destination": "https://lil-bot.vercel.app/amps/index.html"
+    },
+    {
       "source": "/cha-ching/invite/:code([A-Za-z0-9_-]+)",
       "destination": "/cha-ching/invite/index.html"
     },

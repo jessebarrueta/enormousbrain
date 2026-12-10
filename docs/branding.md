@@ -17,7 +17,7 @@ link back to the homepage.
 | Lil Bot | `/lil-bot/` |
 | Lil Bot order requests | `/lil-bot/order/` |
 | Rover / Singing Friend | `/singing-friend` |
-| Organism | `/organism` |
+| Organism | `/organism/` |
 
 Amp and Vocal are peer Enormous Brain projects. Their public hierarchy does not
 follow the historical repository or asset paths. QUAD is the hardware concept;
@@ -37,6 +37,12 @@ byte-identical when changing the shared visual identity. Keep project-specific
 layout adjustments in each project's own stylesheet.
 
 ## Hosting and compatibility
+
+Organism is served at `/organism/` through an external rewrite to its existing
+standalone deployment. `/organism` redirects only to the trailing-slash URL on
+Enormous Brain. The slash preserves relative URLs for CSS, JavaScript modules,
+audio worklets, the pronunciation dictionary, and the physical engine WASM.
+The `/organism/:path*` rewrite serves those resources from the same public origin.
 
 The main website proxies the new Amp, Vocal, and hardware routes to the existing
 `lil-bot` deployment. Its existing project-level proxy rules stay intact. The

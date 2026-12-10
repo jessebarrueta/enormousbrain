@@ -3,7 +3,7 @@
 export const projects = [
   ['amp', 'Amp Playground', '/amp-playground/', 'Guitar effects & plug-ins'],
   ['vocal', 'Vocal Playground', '/vocal-playground/', 'Vocal tuning, synth & vocoder'],
-  ['organism', 'Organism', '/organism', 'Physical vocal synthesizer'],
+  ['organism', 'Organism', '/organism/', 'Physical vocal synthesizer'],
   ['robot', 'Lil Bot', '/lil-bot/', 'Robot studio & build'],
   ['rover', 'Rover / Singing Friend', '/singing-friend', 'Singing robot playground'],
   ['amps', 'QUAD & amp concepts', '/amps/', 'Hardware concepts & interest list'],

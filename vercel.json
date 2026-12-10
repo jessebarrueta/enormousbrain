@@ -5,6 +5,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/organism/",
+      "destination": "https://organism-eight.vercel.app/index.html"
+    },
+    {
+      "source": "/organism/:path*",
+      "destination": "https://organism-eight.vercel.app/:path*"
+    },
+    {
       "source": "/amp-playground/downloads",
       "destination": "https://lil-bot.vercel.app/amp-playground/downloads/index.html"
     },
@@ -67,8 +75,8 @@
   "redirects": [
     {
       "source": "/organism",
-      "destination": "https://organism-eight.vercel.app/",
-      "permanent": false
+      "destination": "/organism/",
+      "permanent": true
     }
   ]
 }

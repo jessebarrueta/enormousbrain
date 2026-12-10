@@ -7,6 +7,18 @@
     {
       "source": "/cha-ching/invite/:code([A-Za-z0-9_-]+)",
       "destination": "/cha-ching/invite/index.html"
+    },
+    {
+      "source": "/amp-playground/:path*",
+      "destination": "https://lil-bot.vercel.app/amp-playground/:path*"
+    },
+    {
+      "source": "/vocal-playground/:path*",
+      "destination": "https://lil-bot.vercel.app/vocal-playground/:path*"
+    },
+    {
+      "source": "/amps/:path*",
+      "destination": "https://lil-bot.vercel.app/amps/:path*"
     }
   ],
   "headers": [
@@ -25,6 +37,26 @@
       "source": "/organism",
       "destination": "https://organism-eight.vercel.app/",
       "permanent": false
+    },
+    {
+      "source": "/amp-playground",
+      "destination": "/amp-playground/",
+      "permanent": true
+    },
+    {
+      "source": "/amp-playground/downloads",
+      "destination": "/amp-playground/downloads/",
+      "permanent": true
+    },
+    {
+      "source": "/vocal-playground",
+      "destination": "/vocal-playground/",
+      "permanent": true
+    },
+    {
+      "source": "/amps",
+      "destination": "/amps/",
+      "permanent": true
     }
   ]
 }

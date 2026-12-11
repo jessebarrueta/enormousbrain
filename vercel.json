@@ -29,12 +29,8 @@
       "destination": "https://lil-bot.vercel.app/amp-playground/index.html"
     },
     {
-      "source": "/vocal-playground",
-      "destination": "https://lil-bot.vercel.app/vocal-playground/index.html"
-    },
-    {
       "source": "/vocal-playground/",
-      "destination": "https://lil-bot.vercel.app/vocal-playground/index.html"
+      "destination": "https://audio-releases.vercel.app/vocal-playground/index.html"
     },
     {
       "source": "/amps",
@@ -54,7 +50,7 @@
     },
     {
       "source": "/vocal-playground/:path*",
-      "destination": "https://lil-bot.vercel.app/vocal-playground/:path*"
+      "destination": "https://audio-releases.vercel.app/vocal-playground/:path*"
     },
     {
       "source": "/amps/:path*",
@@ -70,12 +66,30 @@
           "value": "application/json"
         }
       ]
+    },
+    {
+      "source": "/vocal-playground/:path*",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(self)"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
     }
   ],
   "redirects": [
     {
       "source": "/organism",
       "destination": "/organism/",
+      "permanent": true
+    },
+    {
+      "source": "/vocal-playground",
+      "destination": "/vocal-playground/",
       "permanent": true
     }
   ]

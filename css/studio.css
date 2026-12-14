@@ -170,8 +170,8 @@ body.eb-portfolio {
 .eb-portfolio .lil-bot-try > span[aria-hidden],
 .eb-portfolio .music-cta > span[aria-hidden] { display: none; }
 .eb-portfolio .lil-bot-feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.15fr; padding: 0; gap: 0; overflow: hidden; }
-.eb-portfolio .lil-bot-art { display: flex; position: relative; margin: 0; border: 0; border-radius: 0; min-height: 100%; background: #e8e9e1; align-items: center; }
-.eb-portfolio .lil-bot-art img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; mix-blend-mode: multiply; }
+.eb-portfolio .lil-bot-art { display: flex; position: relative; align-self: stretch; min-width: 0; max-width: none; overflow: hidden; margin: 0; border: 0; border-radius: 0; min-height: 100%; background: #e8e9e1; align-items: center; }
+.eb-portfolio .lil-bot-art img { display: block; flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; mix-blend-mode: multiply; }
 .eb-portfolio .lil-bot-art span { left: 22px; bottom: 18px; color: var(--studio-muted); font-size: .75rem; letter-spacing: .025em; }
 .eb-portfolio .lil-bot-copy { padding: 34px; }
 .eb-portfolio .lil-bot-copy h3 { font-size: 2.6rem; }
@@ -248,6 +248,13 @@ body.eb-portfolio {
 .eb-portfolio .footer p { margin: 0; }
 .eb-portfolio .archive-link a { color: var(--studio-ink); }
 
+/* Stack Lil Bot before the cover crop reaches the outstretched servos. */
+@media (max-width: 1100px) {
+  .eb-portfolio #Lil-Bot { grid-template-columns: 1fr; }
+  .eb-portfolio #Lil-Bot .lil-bot-art { min-height: 0; }
+  .eb-portfolio #Lil-Bot .lil-bot-art img { height: auto; aspect-ratio: 3 / 2; }
+}
+
 @media (max-width: 1050px) {
   .eb-portfolio > .container { padding-inline: 28px; }
   .eb-portfolio .studio-desktop-nav a { padding-inline: 12px; }
@@ -275,7 +282,7 @@ body.eb-portfolio {
   .eb-portfolio .section.profile { grid-template-columns: 1fr 1.3fr; gap: 16px; margin-bottom: 48px; }
   .eb-portfolio .profile .block.block-paddings.profile { padding: 25px; }
   .eb-portfolio .lil-bot-feature { grid-template-columns: 1fr; }
-  .eb-portfolio .lil-bot-art { min-height: 0; max-height: 400px; overflow: hidden; }
+  .eb-portfolio .lil-bot-art { min-height: 0; }
   .eb-portfolio .lil-bot-art img { aspect-ratio: 3 / 2; object-fit: cover; }
   .eb-portfolio .lil-bot-copy { padding: 30px; }
   .eb-portfolio .selected-project { padding: 26px; }

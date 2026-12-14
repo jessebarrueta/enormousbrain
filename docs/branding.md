@@ -1,6 +1,6 @@
 # Enormous Brain project identity
 
-The public projects share the homepage identity: the four-dot mark, **enormous
+The public projects share the homepage identity: the cream, charcoal and orange robot mark adopted from Vocal Studio, **enormous
 brain**, and **Jesse Barrueta** beneath it. The entire identity links to
 `https://enormousbrain.com/`. The project name and its own controls sit alongside
 that identity. The Projects menu lists sibling projects, with an All projects
@@ -32,7 +32,7 @@ and links; JavaScript adds Escape, outside-click, and link dismissal.
 
 Static project pages in `jessebarrueta/lil-bot` ship matching copies in
 `dist/shared/`; Organism ships them in `web/shared/`. Rover uses the equivalent
-React `ProjectHeader` component and a copy of the same CSS. Keep these copies
+React `ProjectHeader` component and a copy of the same CSS. The canonical vector is `icon.svg` and the original Vocal Studio icon is `icon.png`. Keep these CSS copies
 byte-identical when changing the shared visual identity. Keep project-specific
 layout adjustments in each project's own stylesheet.
 

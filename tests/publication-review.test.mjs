@@ -78,3 +78,23 @@ test('browser module parses, and migration declares explicit RLS and constrained
   assert.match(sql,/new\.moderation='published'/);
   assert.match(sql,/substring\(passage_text from new\.start_offset\+1/);
 });
+
+// The interactive study alters only the last word and note; the original score stays immutable.
+import {makeScore} from '../publications/artificial-prosody/listen/study.mjs';
+test('prosody lab isolates final word duration and ending pitch',()=>{
+  const base=makeScore(1,0), changed=makeScore(.6,2);
+  assert.deepEqual(base.notes.slice(0,-1),changed.notes.slice(0,-1));
+  assert.deepEqual(base.lyrics.slice(0,-1),changed.lyrics.slice(0,-1));
+  assert.deepEqual(base.voice,changed.voice);
+  const last=base.lyrics.at(-1),other=changed.lyrics.at(-1);
+  assert.ok(Math.abs((last.end-last.start)/(other.end-other.start)-.6)<1e-9);
+  assert.equal(changed.notes.at(-1).end,other.end);
+  assert.equal(changed.notes.at(-1).curves.pitch.at(-1).y,200);
+  assert.equal(makeScore().notes.at(-1).curves.pitch.at(-1).y,0);
+  assert.throws(()=>makeScore(0,0));
+  assert.equal(makeScore(1,0,'reference').voice.engine,'reference');
+});
+test('prosody lab browser module parses',()=>{
+ const browser=read('artificial-prosody/listen/lab.mjs');
+ execFileSync(process.execPath,['--input-type=module','--check'],{input:browser});
+});

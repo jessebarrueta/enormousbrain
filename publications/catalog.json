@@ -31,5 +31,21 @@
         "status": "Open research proposal"
       }
     ]
+  },
+  {
+    "slug": "artificial-prosody",
+    "title": "Artificial Prosody",
+    "description": "Exploring how pitch, timing, articulation and imaginary vocal anatomies can communicate intention through original synthetic voices.",
+    "author": "Jesse Barrueta",
+    "mode": "discussion",
+    "latest": "1.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "date": "2026-12-14",
+        "source": "1.0.md",
+        "status": "Open research proposal · Interactive listening lab"
+      }
+    ]
   }
 ]

@@ -29,6 +29,8 @@ for (const path of [...directories, ...files]) {
 }
 
 buildPublications(root, output);
+// Companion listening lab is a static, locally rendered Organism experiment.
+cpSync(join(root, 'publications/artificial-prosody/listen'), join(output, 'publications/artificial-prosody/listen'), {recursive:true});
 addPublicAnalytics(output);
 
 function countFiles(directory) {

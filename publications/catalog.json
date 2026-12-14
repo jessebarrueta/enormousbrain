@@ -14,7 +14,12 @@
         "source": "2.1.md",
         "status": "Proposed public discussion draft"
       }
-    ]
+    ],
+    "preview": {
+      "image": "/img/social/human-development-centered-ai-design-principles-20261214.png",
+      "description": "How can we design AI companions that children can outgrow? A set of principles for building robots, games and apps that support independence.",
+      "alt": "Designing AI That Children Can Outgrow by Jesse Barrueta. A sprout grows from a small robot."
+    }
   },
   {
     "slug": "semantic-accents",
@@ -30,7 +35,12 @@
         "source": "1.0.md",
         "status": "Open research proposal"
       }
-    ]
+    ],
+    "preview": {
+      "image": "/img/social/semantic-accents-20261214.png",
+      "description": "Two models learn the handwritten letter A. What do they agree on, and how much translation does it take to find out?",
+      "alt": "Semantic Accents by Jesse Barrueta. Three different ways to write the letter A."
+    }
   },
   {
     "slug": "artificial-prosody",
@@ -46,7 +56,12 @@
         "source": "1.0.md",
         "status": "Open research proposal · Interactive listening lab"
       }
-    ]
+    ],
+    "preview": {
+      "image": "/img/social/artificial-prosody-20261214.png",
+      "description": "How can a robot sound curious, disappointed or excited? Explore pitch, timing and synthetic voices, then try the listening lab.",
+      "alt": "Artificial Prosody by Jesse Barrueta. A voice waveform follows a rising and falling pitch curve."
+    }
   },
   {
     "slug": "why-i-taught-my-ai-some-ux",
@@ -62,6 +77,11 @@
         "source": "1.0.md",
         "status": "Engineering & Design Perspectives"
       }
-    ]
+    ],
+    "preview": {
+      "image": "/img/social/why-i-taught-my-ai-some-ux-20261214.png",
+      "description": "I asked my AI for eight ways to turn typed lyrics into music. The seventh changed how I thought about the instrument. Try the design exercise yourself.",
+      "alt": "Why I Taught My AI Some UX by Jesse Barrueta. A pointer selects a control on overlapping interface sketches."
+    }
   }
 ]

@@ -97,5 +97,49 @@
     "width": 1536,
     "height": 1024,
     "alt": "Rover, a cream robot on wheels with an orange dial, glowing eyes, and a belly screen that says HELLO!"
+  },
+  {
+    "repo": "enormousbrain",
+    "files": ["publications/artificial-prosody/listen/index.html"],
+    "url": "https://enormousbrain.com/publications/artificial-prosody/listen/",
+    "title": "Artificial Prosody · Listening Lab | Enormous Brain",
+    "description": "Can you hear me calling? Change the pitch and timing of the last word and listen for the difference in a synthesized voice.",
+    "image": "/img/social/listening-lab-20261214.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Listening Lab by Jesse Barrueta. Headphones surround a voice waveform."
+  },
+  {
+    "repo": "enormousbrain",
+    "files": ["resources/index.html"],
+    "url": "https://enormousbrain.com/resources/",
+    "title": "Resources | Enormous Brain",
+    "description": "Download design tools and explore hands-on exercises for working with AI, starting with the UX Funnel and Crazy 8s skill.",
+    "image": "/img/social/resources-20261214.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Resources by Jesse Barrueta. A folder of design tools and sketches."
+  },
+  {
+    "repo": "enormousbrain",
+    "files": ["resources/ux-funnel-crazy-8s/index.html"],
+    "url": "https://enormousbrain.com/resources/ux-funnel-crazy-8s/",
+    "title": "UX Funnel & Crazy 8s | Enormous Brain",
+    "description": "A portable skill that helps your AI explore eight different approaches to a design problem before you choose one to build.",
+    "image": "/img/social/ux-funnel-crazy-8s-20261214.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "UX Funnel & Crazy 8s by Jesse Barrueta. Eight interface sketches with one selected."
+  },
+  {
+    "repo": "enormousbrain",
+    "files": ["resources/ux-funnel-crazy-8s/concepts/index.html"],
+    "url": "https://enormousbrain.com/resources/ux-funnel-crazy-8s/concepts/",
+    "title": "Organism · Eight typing concepts | Enormous Brain",
+    "description": "Click one note and type “Can you hear me calling?” Compare eight ways a vocal synthesizer could turn those words into music.",
+    "image": "/img/social/organism-typing-concepts-20261214.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Eight typing concepts for Organism by Jesse Barrueta. A text cursor and lyrics on a piano roll."
   }
 ]

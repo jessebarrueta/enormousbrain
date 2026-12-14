@@ -15,3 +15,11 @@ The canonical public project pages include Open Graph and large-image Twitter ca
 The December 10, 2026 images show the current browser studios, the existing amp concept artwork, the order page's Radio / 01 appearance concept, and the Studio alpha 8 plug-in screenshot. Preview images are intentional snapshots and should be refreshed when a project's appearance changes substantially.
 
 Messaging platforms control their own caches. Previously shared links can retain an earlier preview after a deployment; changing the image filename helps once the platform fetches the page again. Links to sections of the homepage share the homepage preview; use each project's own URL for its dedicated preview.
+
+## Publications and resources
+
+The publication builder reads the optional `preview` object in `publications/catalog.json`. Set `image` to the root-relative path of a dated 1200 × 630 PNG, `alt` to a description of the cover, and `description` to a short introduction for sharing. The latest link and the numbered edition use the same metadata and keep the numbered canonical URL. A new article without artwork inherits the Publications cover while keeping its own title and description.
+
+The listening lab and the three Resources pages are static HTML. Their cards use `config/social-previews.json` and the project preview workflow above.
+
+The PNGs ship with the site. To redraw one, install DM Sans Bold locally and make `@napi-rs/canvas@0.1.100` available to Node in your authoring environment. The renderer uses the site's `icon.svg`. Add or revise a title and illustration in `scripts/render-reading-covers.cjs`, then run the command with the cover key and a new date. For example, `node scripts/render-reading-covers.cjs publications 20261214` produces `img/social/publications-20261214.png`. Update the relevant metadata and run `npm run test:publications`. Production builds and tests read the PNGs directly.

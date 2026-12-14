@@ -15,5 +15,21 @@
         "status": "Proposed public discussion draft"
       }
     ]
+  },
+  {
+    "slug": "semantic-accents",
+    "title": "Semantic Accents",
+    "description": "Investigating whether independently trained intelligences develop translatable representations of shared knowledge.",
+    "author": "Jesse Barrueta",
+    "mode": "discussion",
+    "latest": "1.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "date": "2026-12-14",
+        "source": "1.0.md",
+        "status": "Open research proposal"
+      }
+    ]
   }
 ]

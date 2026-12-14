@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildPublications } from './build-publications.mjs';
+import { addPublicAnalytics } from './build-public-analytics.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
@@ -10,7 +11,7 @@ const output = join(root, 'dist');
 // bundling it again, including the shared studio script and all nested assets.
 const directories = [
   '.well-known', 'cha-ching', 'css', 'downloads', 'faces',
-  'games', 'img', 'janine', 'js', 'svgs',
+  'games', 'img', 'janine', 'js', 'privacy', 'svgs',
 ];
 const files = [
   '404.html', 'FaceTracker.css', 'LICENSE.txt', 'face-tracker.js',
@@ -28,6 +29,7 @@ for (const path of [...directories, ...files]) {
 }
 
 buildPublications(root, output);
+addPublicAnalytics(output);
 
 function countFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).reduce(

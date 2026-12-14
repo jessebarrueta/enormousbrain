@@ -1,0 +1,16 @@
+
+.eb-privacy-notice,.eb-privacy-footer {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+.eb-privacy-notice {position:fixed;z-index:90;inset:auto 1rem max(1rem,env(safe-area-inset-bottom)) auto;width:min(30rem,calc(100% - 2rem));padding:1rem 1.2rem;background:#fbfaf6;border:1px solid #d9ddd1;border-radius:.9rem;color:#29332e;box-shadow:0 10px 38px #29332e24;font-size:.9rem}
+.eb-privacy-notice h2 {font-size:1.15rem;line-height:1.2;margin:.1rem 0 .5rem;font-weight:700;letter-spacing:normal}
+.eb-privacy-notice p {font-size:.9rem;line-height:1.5;margin:.4rem 0 .7rem}
+.eb-privacy-notice a,.eb-privacy-footer a,.eb-privacy-link {color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.eb-privacy-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
+.eb-privacy-actions button {flex:1 1 9rem;font:inherit;font-weight:650;min-height:44px;border:1px solid #29332e;background:#fbfaf6;color:#29332e;border-radius:.5rem;padding:.65rem .75rem;cursor:pointer}
+.eb-privacy-actions button:hover {background:#e9eadf}
+.eb-privacy-actions button:disabled {opacity:.5;cursor:not-allowed}
+.eb-privacy-footer {display:flex;gap:.5rem .9rem;flex-wrap:wrap;align-items:center;justify-content:center;font-size:.79rem;margin:.5rem 0;color:inherit;flex-basis:100%}
+.eb-privacy-state {flex-basis:100%;text-align:center}
+.eb-privacy-link {font:inherit;min-height:36px;background:none;border:none;cursor:pointer;padding:.2rem}
+.eb-privacy-link:focus-visible,.eb-privacy-actions button:focus-visible,.eb-privacy-notice a:focus-visible{outline:3px solid #b63d23;outline-offset:3px}
+@media(max-width:500px){.eb-privacy-notice{inset:auto .65rem max(.65rem,env(safe-area-inset-bottom)) .65rem;width:auto;padding:.9rem 1rem}}
+@media print{.eb-privacy-notice,.eb-privacy-footer{display:none}}

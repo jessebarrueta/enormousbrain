@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "human-development-centered-ai-design-principles",
+    "title": "Human Development–Centered AI Design Principles",
+    "subtitle": "Designing AI That Children Can Outgrow",
+    "description": "A proposed framework for artificial companions, interactive characters, games, apps, and embodied robots that support human development rather than dependence.",
+    "author": "Jesse Barrueta",
+    "mode": "discussion",
+    "latest": "2.1",
+    "versions": [
+      {
+        "version": "2.1",
+        "date": "2026-12-13",
+        "source": "2.1.md",
+        "status": "Proposed public discussion draft"
+      }
+    ]
+  }
+]

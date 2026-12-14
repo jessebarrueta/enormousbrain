@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildPublications } from './build-publications.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
@@ -25,6 +26,8 @@ for (const path of [...directories, ...files]) {
     filter: (source) => basename(source) !== '.gitkeep',
   });
 }
+
+buildPublications(root, output);
 
 function countFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).reduce(

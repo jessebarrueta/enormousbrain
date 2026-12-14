@@ -98,3 +98,21 @@ test('prosody lab browser module parses',()=>{
  const browser=read('artificial-prosody/listen/lab.mjs');
  execFileSync(process.execPath,['--input-type=module','--check'],{input:browser});
 });
+
+// The published archive must contain exactly the four canonical, readable Markdown files.
+test('portable UX skill ZIP matches the individual downloads',()=>{
+ const root=new URL('../resources/ux-funnel-crazy-8s/',import.meta.url),zip=readFileSync(new URL('ux-funnel-crazy-8s-v1.0.zip',root));
+ const expected=['SKILL.md','README.md','references/ux-process.md','references/decision-record.md'];const names=[];let offset=0;
+ while(zip.readUInt32LE(offset)===0x04034b50){
+  assert.equal(zip.readUInt16LE(offset+8),0);const size=zip.readUInt32LE(offset+18),n=zip.readUInt16LE(offset+26),extra=zip.readUInt16LE(offset+28),name=zip.subarray(offset+30,offset+30+n).toString('utf8');
+  assert.ok(name.startsWith('ux-funnel-crazy-8s/'));const path=name.slice('ux-funnel-crazy-8s/'.length);assert.ok(expected.includes(path));assert.ok(!names.includes(path));names.push(path);
+  const start=offset+30+n+extra;assert.deepEqual(zip.subarray(start,start+size),readFileSync(new URL(path,root)));offset=start+size;
+ }
+ assert.deepEqual(names.sort(),expected.sort());assert.equal(zip.readUInt32LE(offset),0x02014b50);assert.equal(zip.readUInt32LE(zip.length-22),0x06054b50);assert.equal(zip.readUInt16LE(zip.length-12),4);
+ assert.match(readFileSync(new URL('SKILL.md',root),'utf8'),/^---\nname: ux-funnel-crazy-8s\n/);
+});
+test('UX essay is an ordinary publication linked to its resource',()=>{
+ const files=new Map();generatePublications({catalog,read,write:(p,c)=>files.set(p,c),copySource:(p,c)=>files.set(p,c)});
+ const html=files.get('why-i-taught-my-ai-some-ux/1.0/index.html');assert.ok(html);assert.match(html,/\/resources\/ux-funnel-crazy-8s\//);assert.doesNotMatch(html,/id="review-root"/);
+ assert.match(files.get('index.html'),/Why I Taught My AI Some UX/);
+});

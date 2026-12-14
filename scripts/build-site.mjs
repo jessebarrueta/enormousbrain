@@ -11,7 +11,7 @@ const output = join(root, 'dist');
 // bundling it again, including the shared studio script and all nested assets.
 const directories = [
   '.well-known', 'cha-ching', 'css', 'downloads', 'faces',
-  'games', 'img', 'janine', 'js', 'privacy', 'svgs',
+  'games', 'img', 'janine', 'js', 'privacy', 'resources', 'svgs',
 ];
 const files = [
   '404.html', 'FaceTracker.css', 'LICENSE.txt', 'face-tracker.js',

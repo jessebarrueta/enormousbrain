@@ -47,5 +47,21 @@
         "status": "Open research proposal · Interactive listening lab"
       }
     ]
+  },
+  {
+    "slug": "why-i-taught-my-ai-some-ux",
+    "title": "Why I Taught My AI Some UX",
+    "description": "A personal engineering essay on design funnels, Crazy 8s, and making AI a thoughtful design collaborator. Includes a portable UX skill.",
+    "author": "Jesse Barrueta",
+    "mode": "publication",
+    "latest": "1.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "date": "2026-12-14",
+        "source": "1.0.md",
+        "status": "Engineering & Design Perspectives"
+      }
+    ]
   }
 ]

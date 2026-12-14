@@ -32,9 +32,12 @@ async function startReview(root) {
   const body=el('div',{class:'review-panel-body'});
   panel.append(header,tabs,status,body);document.body.append(panel);
   let initialFocus=null;
-  panel.addEventListener('close',()=>{initialFocus?.focus();});
+  panel.addEventListener('close',()=>{initialFocus?.focus();syncSelection();});
   const toolbar=root.querySelector('.review-actions');
   const selectNote=root.querySelector('#review-selection');
+  const selectionBar=el('div',{class:'review-selection-bar',hidden:'','aria-label':'Selected passage actions'});
+  selectionBar.append(el('span',{text:'Selected passage'}),button('Annotate',()=>{if(state.selected)compose('annotation',state.selected);}),button('Suggest edit',()=>{if(state.selected)compose('proposal',state.selected);}));document.body.append(selectionBar);
+  for(const b of selectionBar.querySelectorAll('button'))b.addEventListener('pointerdown',ev=>{if(state.selected)ev.preventDefault();});
   const annotateBtn=root.querySelector('[data-review-action="annotate"]'),proposeBtn=root.querySelector('[data-review-action="propose"]');
   const currentKey='eb-review-session:'+slug;
   function setSession(s){
@@ -44,7 +47,7 @@ async function startReview(root) {
   function refreshTab(){tabs.replaceChildren(button('Threads',()=>show('threads'),{'aria-pressed':state.mode==='threads'}),button('New discussion',()=>compose('discussion',null,state.scope),{'aria-pressed':state.mode==='compose'}),button(state.user?'Your profile':'Sign in',()=>show('profile'),{'aria-pressed':state.mode==='profile',disabled:!state.available}));if(state.editor)tabs.append(button('Editorial queue',()=>show('editor'),{'aria-pressed':state.mode==='editor'}));}
   function renderStatus(){status.replaceChildren();if(state.error)status.append(p(state.error,'review-error'));if(state.notice)status.append(p(state.notice));}
   function show(mode){state.mode=mode;state.notice='';state.error='';refreshTab();renderStatus();render();}
-  function open(mode='threads'){if(!panel.open){initialFocus=document.activeElement;panel.showModal();}show(mode);}
+  function open(mode='threads'){if(!panel.open){initialFocus=document.activeElement;selectionBar.hidden=true;panel.showModal();}show(mode);}
   function field(label,name,opts={}){
     const input=opts.multi?el('textarea',{name,rows:opts.rows||4,maxlength:opts.max||4000,required:opts.required?'':null}):el('input',{name,type:opts.type||'text',maxlength:opts.max||120,required:opts.required?'':null,autocomplete:opts.auto||'off'});
     if(opts.value!==undefined)input.value=opts.value;return el('label',{class:'review-field'},el('span',{text:label}),input);
@@ -105,12 +108,12 @@ async function startReview(root) {
     if(panel.open)return;
     const selection=readSelection();
     state.selected=selection;
-    annotateBtn.disabled=!selection;proposeBtn.disabled=!selection;
+    annotateBtn.disabled=!selection;proposeBtn.disabled=!selection;selectionBar.hidden=!selection;
     selectNote.textContent=selection?'Selected: “'+selection.quote.slice(0,130)+(selection.quote.length>130?'…':'')+'”':state.available?'Select text in a single paragraph, list item, or table cell.':'Online submissions are not enabled yet. Select text to prepare feedback for the author.';
   }
   document.addEventListener('selectionchange',syncSelection);
   // Preserve the native selection when the toolbar takes pointer focus.
-  for(const b of [annotateBtn,proposeBtn])b.addEventListener('pointerdown',ev=>{if(state.selected&&ev.pointerType==='mouse')ev.preventDefault();});
+  for(const b of [annotateBtn,proposeBtn])b.addEventListener('pointerdown',ev=>{if(state.selected)ev.preventDefault();});
   root.querySelector('[data-review-action="open"]').addEventListener('click',()=>{state.scope=null;open();});
   annotateBtn.addEventListener('click',()=>{if(state.selected)compose('annotation',state.selected);});
   proposeBtn.addEventListener('click',()=>{if(state.selected)compose('proposal',state.selected);});
@@ -237,7 +240,7 @@ async function startReview(root) {
     body.append(el('h3',{text:'Replies'}));
     for(const r of rs)body.append(el('article',{class:'review-reply'},profileLabel(r.author_id),p(r.body,'review-thread-text'),r.moderation!=='published'?p('Status: '+r.moderation,'review-muted'):null));
     if(!rs.length)body.append(p('No replies yet.'));
-    if(state.user&&state.profiles.has(state.user.id)&&t.moderation==='published'){
+    if(state.user&&state.profiles.has(state.user.id)&&state.profiles.get(state.user.id).moderation!=='rejected'&&t.moderation==='published'){
       body.append(submitForm('Submit reply for review',async fd=>{await insert('replies',{thread_id:t.id,body:String(fd.get('reply')).trim()});await load();show('thread');message('Reply submitted for moderation.');},[field('Reply','reply',{multi:true,required:true})]));
     }else if(t.moderation==='published')body.append(button('Sign in to reply',()=>show('profile')));
     if(state.editor&&t.moderation==='published'){
@@ -249,12 +252,16 @@ async function startReview(root) {
   async function renderEditor(){
     if(!state.editor){body.append(p('Editor access required.'));return;}
     body.append(el('h3',{text:'Editorial queue'}),p('Approve profiles before approving their submissions. Review for relevance, privacy, and respectful discussion; decisions never rewrite the canonical text.'));
-    const profiles=await list('profiles',{moderation:'eq.pending',select:'user_id,display_name,expertise,affiliation,bio,moderation',order:'created_at.asc',limit:'200'});
+    const allProfiles=await list('profiles',{moderation:'in.(pending,published)',select:'user_id,display_name,expertise,affiliation,bio,moderation',order:'created_at.asc',limit:'200'});
+    const profiles=allProfiles.filter(q=>q.moderation==='pending');
     if(state.mode!=='editor')return;
     const action=async(name,idKey,id,mod)=>{try{const rows=await patch(name,{[idKey]:'eq.'+id},{moderation:mod,...(name==='threads'&&mod!=='published'?{decision:'open',decision_note:''}:{})});if(!rows.length)throw Error('No change was authorized.');await load();show('editor');message('Editorial action saved.');}catch(err){fail(err);}};
     const actions=(name,idKey,id)=>el('div',{class:'review-actions'},button('Publish',()=>action(name,idKey,id,'published')),button('Reject',()=>action(name,idKey,id,'rejected')));
     body.append(el('h4',{text:'Pending contributor profiles ('+profiles.length+')'}));
     for(const q of profiles)body.append(el('article',{class:'review-card'},el('strong',{text:q.display_name}),p([q.expertise,q.affiliation].filter(Boolean).join(' · ')),p(q.bio),actions('profiles','user_id',q.user_id)));
+    const publishedProfiles=allProfiles.filter(q=>q.moderation==='published');
+    if(publishedProfiles.length)body.append(el('h4',{text:'Published profiles'}));
+    for(const q of publishedProfiles)body.append(el('article',{class:'review-card'},el('strong',{text:q.display_name}),p([q.expertise,q.affiliation].filter(Boolean).join(' · ')),p(q.bio),button('Remove public profile',()=>action('profiles','user_id',q.user_id,'rejected'))));
     const pending=state.threads.filter(t=>t.moderation==='pending');
     body.append(el('h4',{text:'Pending threads ('+pending.length+')'}));
     for(const t of pending)body.append(el('article',{class:'review-card'},profileLabel(t.author_id),displayAnchor(t),p(t.body),actions('threads','id',t.id)));

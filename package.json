@@ -11,9 +11,10 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "webpack serve --open --config webpack.config.dev.js",
-    "build": "npm run test:publications && node scripts/build-site.mjs",
+    "build": "npm run test:publications && npm run test:analytics && node scripts/build-site.mjs",
     "build:webpack": "webpack --config webpack.config.prod.js",
-    "test:publications": "node --test tests/publication-review.test.mjs"
+    "test:publications": "node --test tests/publication-review.test.mjs",
+    "test:analytics": "node --test tests/public-analytics.test.mjs"
   },
   "devDependencies": {
     "copy-webpack-plugin": "^11.0.0",

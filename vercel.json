@@ -9,6 +9,18 @@
       "destination": "https://organism-eight.vercel.app/index.html"
     },
     {
+      "source": "/organism/shared/eb-brand.css",
+      "destination": "/css/eb-brand.css"
+    },
+    {
+      "source": "/organism/shared/eb-logo.svg",
+      "destination": "/icon.svg"
+    },
+    {
+      "source": "/organism/favicon.ico",
+      "destination": "/favicon.ico"
+    },
+    {
       "source": "/organism/:path*",
       "destination": "https://organism-eight.vercel.app/:path*"
     },
@@ -77,6 +89,15 @@
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/organism/shared/eb-brand.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
         }
       ]
     }

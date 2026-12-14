@@ -65,3 +65,7 @@ Before publishing, check the homepage, each project entry, a phone-width menu,
 the logo home link, legacy redirects (including query/hash navigation), audio
 workers and demo assets, plug-in downloads, and the existing Janine page. Do not
 submit an interest-list or order form as part of a navigation check.
+
+### Organism canonical brand assets
+
+The public `/organism/` proxy serves `shared/eb-brand.css`, `shared/eb-logo.svg`, and the favicon fallback from this site's authoritative assets before forwarding other paths to the Organism deployment. This keeps the masthead and favicon consistent even if the standalone Organism release is behind. Legacy four-dot markup is hidden by the shared CSS; synthesizer modules and all other Organism resources remain on the existing upstream. Keep these narrow rewrites before `/organism/:path*`.

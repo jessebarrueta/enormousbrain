@@ -27,7 +27,7 @@ export function generatePublications({catalog,read,write,copySource}){
   const base="https://enormousbrain.com";
   const root="/publications/";
   const defaultCover = {
-    image: '/img/social/publications-20261214.png',
+    image: '/img/social/publications-20261214-v2.png',
     alt: 'Publications by Jesse Barrueta. A stack of colorful books from Enormous Brain.',
   };
   function page(title, description, url, body, article) {

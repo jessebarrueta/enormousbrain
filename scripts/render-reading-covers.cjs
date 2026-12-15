@@ -42,7 +42,7 @@ function spark(x, y, size, color = gold) {
   });
 }
 function books() {
-  function book(x, y, tilt, w, color, ribbon) {
+  function book(x, y, tilt, w, color) {
     at(x, y, tilt, () => {
       path('M-155 -34 L-102 -84 H'+(w-101)+' L'+(w-155)+' -34 V36 L'+(w-101)+' -14 V-84 L'+(w-155)+' -34 Z', color);
       path('M'+(w-153)+' -24 l54 -49 v47 l-54 52 Z', white, 5);
@@ -50,11 +50,10 @@ function books() {
       line('M-134 -33 V36 M-118 -33 V36',4);
       box(-88,-12,w-179,26,5,white,4);
       circle(w-184,1,8,ink);
-      if (ribbon) path('M75 -11 H108 V62 L91 48 L75 62 Z',ribbon,4);
     });
   }
   book(-30,126,0,335,teal);
-  book(-11,50,0,306,gold,orange);
+  book(-11,50,0,306,gold);
   book(-42,-28,-7,324,orange);
   at(-42,-28,-7,()=>{path('M-94 -71 H94 L66 -46 H-122 Z',white,4);});
   spark(-127,-157,30);spark(129,-156,21,mint);
@@ -221,7 +220,7 @@ async function main(){
   const logo=await loadImage(readFileSync(join(root,'icon.svg')));
   const [, , selected, version = '20261214'] = process.argv;
   if (selected && !Object.hasOwn(covers, selected)) throw Error('Unknown cover: ' + selected);
-  if (!/^\d{8}$/.test(version)) throw Error('Use YYYYMMDD as the version.');
+  if (!/^\d{8}(?:-v[1-9]\d*)?$/.test(version)) throw Error('Use YYYYMMDD or YYYYMMDD-vN as the version.');
   for(const [key, [lines, art]] of Object.entries(covers)){
     if (selected && key !== selected) continue;
     render(logo,lines,art);

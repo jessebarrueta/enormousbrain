@@ -83,5 +83,24 @@
       "description": "I asked my AI for eight ways to turn typed lyrics into music. The seventh changed how I thought about the instrument. Try the design exercise yourself.",
       "alt": "Why I Taught My AI Some UX by Jesse Barrueta. A pointer selects a control on overlapping interface sketches."
     }
+  },
+  {
+    "slug": "intent-should-outlive-implementation",
+    "title": "Intent Should Outlive Implementation",
+    "description": "Why functional programming, declarative design, specification by example, and safe refactoring matter in AI-assisted software engineering.",
+    "author": "Jesse Barrueta",
+    "mode": "publication",
+    "latest": "1.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "date": "2026-12-14",
+        "source": "1.0.md",
+        "status": "Engineering & Design Perspectives"
+      }
+    ],
+    "preview": {
+      "description": "What makes a codebase safe to entrust to humans and AI? Make intent discoverable, behavior verifiable, and implementation replaceable."
+    }
   }
 ]

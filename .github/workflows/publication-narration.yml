@@ -1,0 +1,42 @@
+name: Render publication narration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publications/**/*.md'
+      - 'publications/catalog.json'
+      - 'scripts/render-publication-narration.py'
+      - '.github/workflows/publication-narration.yml'
+permissions:
+  contents: write
+concurrency:
+  group: publication-narration-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install narration tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4'
+      - name: Render changed revisions
+        run: python scripts/render-publication-narration.py
+      - name: Validate and build
+        run: npm run build
+      - name: Store generated MP3s
+        run: |
+          git add publications
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Generate versioned publication narration"
+          git push origin "HEAD:${GITHUB_REF}"

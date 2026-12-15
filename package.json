@@ -13,7 +13,7 @@
     "start": "webpack serve --open --config webpack.config.dev.js",
     "build": "npm run test:publications && npm run test:analytics && node scripts/build-site.mjs",
     "build:webpack": "webpack --config webpack.config.prod.js",
-    "test:publications": "node --test tests/publication-review.test.mjs tests/publication-previews.test.mjs",
+    "test:publications": "node --test tests/publication-review.test.mjs tests/publication-previews.test.mjs tests/publication-narration.test.mjs",
     "test:analytics": "node --test tests/public-analytics.test.mjs"
   },
   "devDependencies": {

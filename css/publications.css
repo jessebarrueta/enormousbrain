@@ -34,3 +34,15 @@
 @media print{.review-toolbar,.review-dialog,.review-section-button,.review-marker{display:none!important}}
 
 .review-selection-bar{position:fixed;z-index:80;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.45rem;max-width:calc(100% - 1.5rem);padding:.55rem .65rem;background:#29332e;color:white;border-radius:.75rem;box-shadow:0 8px 28px #29332e44;font-size:.78rem;white-space:nowrap}.review-selection-bar[hidden]{display:none}.review-selection-bar button{font:inherit;font-weight:650;background:#fbfaf6;color:#29332e;border:0;border-radius:.4rem;padding:.65rem;cursor:pointer}.review-selection-bar button:focus-visible{outline:3px solid #e6a66c;outline-offset:2px}@media(max-width:400px){.review-selection-bar>span{display:none}}@media print{.review-selection-bar{display:none!important}}
+
+
+/* The recording is a static, version-specific asset; native playback works without JavaScript. */
+.publication-narration{display:grid;gap:.65rem;margin:1.25rem 0 1.5rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.85rem;background:var(--panel)}
+.narration-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem 1rem}
+.narration-heading strong{font-size:1.05rem}
+.narration-heading span,.publication-narration>a{font-size:.83rem;color:var(--muted)}
+.publication-narration audio{display:block;width:100%;min-width:0;max-width:100%}
+.publication-narration>a{justify-self:start;color:var(--accent)}
+.listen-link{display:inline-block;font-size:.86rem;margin-left:1rem;font-weight:600}
+.publication-narration{scroll-margin-top:1rem}
+@media print{.publication-narration{display:none!important}}

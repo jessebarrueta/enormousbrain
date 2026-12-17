@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateRobot,validateClip,sampleClip,assertHardwareExecutionAllowed} from '../src/contracts.mjs';
+const robots=JSON.parse(readFileSync(new URL('../examples/robots.json',import.meta.url),'utf8'));
+const motions=JSON.parse(readFileSync(new URL('../examples/motions.json',import.meta.url),'utf8'));
+function check(ok,message){if(!ok)throw new Error(message)}
+test("valid fixtures",()=>(()=>{robots.forEach((r,i)=>validateClip(r,motions[i]))})());
+test("linear sample",()=>(()=>check(Math.abs(sampleClip(robots[0],motions[0],0.25)["left-front"]-0.1)<1e-12,"wrong sample"))());
+test("clamped endpoint",()=>(()=>check(sampleClip(robots[1],motions[1],99)["left-wheel"]===0,"wrong endpoint"))());
+test("invalid bounds",()=>assert.throws(()=>validateRobot({...robots[0],channels:[{...robots[0].channels[0],min:1}]})));
+test("wrong unit",()=>assert.throws(()=>validateRobot({...robots[0],channels:[{...robots[0].channels[0],unit:"deg"}]})));
+test("duplicate channel",()=>assert.throws(()=>validateRobot({...robots[0],channels:[robots[0].channels[0],robots[0].channels[0]]})));
+test("unknown version",()=>assert.throws(()=>validateRobot({...robots[0],version:"2.0.0"})));
+test("mismatched robot",()=>assert.throws(()=>validateClip(robots[1],motions[0])));
+test("unknown track",()=>assert.throws(()=>validateClip(robots[0],{...motions[0],tracks:[{...motions[0].tracks[0],channel:"unknown"}]})));
+test("duplicate track",()=>assert.throws(()=>validateClip(robots[0],{...motions[0],tracks:[motions[0].tracks[0],motions[0].tracks[0]]})));
+test("out of bounds",()=>assert.throws(()=>validateClip(robots[0],{...motions[0],tracks:[{...motions[0].tracks[0],keys:[[0,0],[2,10]]}]})));
+test("unordered times",()=>assert.throws(()=>validateClip(robots[0],{...motions[0],tracks:[{...motions[0].tracks[0],keys:[[0,0],[1,0],[1,0],[2,0]]}]})));
+test("incomplete track",()=>assert.throws(()=>validateClip(robots[0],{...motions[0],tracks:[{...motions[0].tracks[0],keys:[[0,0],[1,0]]}]})));
+test("nonfinite sample",()=>assert.throws(()=>sampleClip(robots[0],motions[0],NaN)));
+test("hardware denied even calibrated",()=>assert.throws(()=>assertHardwareExecutionAllowed({...robots[0],calibration:"calibrated"})));

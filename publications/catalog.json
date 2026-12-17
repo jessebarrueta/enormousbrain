@@ -90,13 +90,19 @@
     "description": "Why functional programming, declarative design, specification by example, and safe refactoring matter in AI-assisted software engineering.",
     "author": "Jesse Barrueta",
     "mode": "publication",
-    "latest": "1.0",
+    "latest": "1.1",
     "versions": [
       {
         "version": "1.0",
         "date": "2026-12-14",
         "source": "1.0.md",
         "status": "Engineering & Design Perspectives"
+      },
+      {
+        "version": "1.1",
+        "date": "2026-12-17",
+        "source": "1.1.md",
+        "status": "Engineering & Design Perspectives · Expanded research proposal"
       }
     ],
     "preview": {

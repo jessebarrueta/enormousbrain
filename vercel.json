@@ -42,11 +42,11 @@
     },
     {
       "source": "/amp-playground",
-      "destination": "https://lil-bot.vercel.app/amp-playground/index.html"
+      "destination": "https://audio-releases.vercel.app/amp-playground/index.html"
     },
     {
       "source": "/amp-playground/",
-      "destination": "https://lil-bot.vercel.app/amp-playground/index.html"
+      "destination": "https://audio-releases.vercel.app/amp-playground/index.html"
     },
     {
       "source": "/vocal-playground/",
@@ -66,7 +66,7 @@
     },
     {
       "source": "/amp-playground/:path*",
-      "destination": "https://lil-bot.vercel.app/amp-playground/:path*"
+      "destination": "https://audio-releases.vercel.app/amp-playground/:path*"
     },
     {
       "source": "/vocal-playground/:path*",

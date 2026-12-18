@@ -5,6 +5,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/organism/access",
+      "destination": "https://organism-eight.vercel.app/access/index.html"
+    },
+    {
+      "source": "/organism/access/",
+      "destination": "https://organism-eight.vercel.app/access/index.html"
+    },
+    {
       "source": "/organism/",
       "destination": "https://organism-eight.vercel.app/index.html"
     },

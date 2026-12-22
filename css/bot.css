@@ -1,24 +1,25 @@
-/* The same conversation panel as Organism, set in the portfolio's paper and ink. */
+/* The conversation spans the first row of Selected Work. */
 .eb-portfolio #Bot {
   --ink: var(--studio-ink);
   --orange: var(--studio-orange);
   --muted: var(--studio-muted);
   --line: var(--studio-line);
   --mint: #9ceac6;
-  position: relative;
+  grid-column: 1 / -1;
+  min-width: 0;
   scroll-margin-top: 112px;
   padding: clamp(16px, 2.25vw, 28px);
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px solid var(--line);
   background: var(--studio-panel);
   color: var(--ink);
   font-size: 15px;
   line-height: 1.45;
-  margin: 0 0 32px;
+  margin: 0;
 }
 #Bot #botChat { margin: 0; padding: 0; border: 0; }
-#Bot #botChat :is(h2,p) { margin: 0; color: inherit; font: inherit; }
-#Bot #botChat h2 { font-size: clamp(24px, 2.3vw, 32px); font-weight: 650; line-height: 1.25; letter-spacing: -.05em; }
+#Bot #botChat :is(h2,h3,p) { margin: 0; color: inherit; font: inherit; }
+#Bot #botChat :is(h2,h3) { font-size: clamp(24px, 2.3vw, 32px); font-weight: 650; line-height: 1.25; letter-spacing: -.05em; }
 #Bot #botChat :is(button,select,input) { font-family: inherit; letter-spacing: -.015em; }
 #Bot #botChat :is(button,select) {
   cursor: pointer;
@@ -48,27 +49,13 @@
 #Bot #botChat #botForm { margin-top: 14px; }
 #Bot #botInput { font-size: 16px; }
 #Bot #botChat #botError { color: var(--orange); margin-top: 8px; }
-#Bot #botChat #botPrivacy { color: var(--muted); font-size: 13px; margin: 14px 170px 0 0; line-height: 1.45; }
-#Bot .bot-studio-link {
-  position: absolute;
-  right: clamp(16px, 2.25vw, 28px);
-  bottom: clamp(16px, 2.25vw, 28px);
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
-}
-#Bot .bot-studio-link:hover { text-decoration: underline; }
-#Bot .bot-studio-link span { color: var(--orange); }
+#Bot #botChat #botPrivacy { color: var(--muted); font-size: 13px; margin: 10px 0 0; line-height: 1.45; }
 @container bot (max-width: 860px) {
   #Bot .bot-heading { gap: 7px; }
-  #Bot #botChat #botPrivacy { margin-right: 0; }
 }
 @container bot (max-width: 660px) {
   #Bot .bot-screen { grid-template-columns: 82px minmax(0,1fr); }
   #Bot .bot-face svg { width: 58px; }
   #Bot #botChat button { padding-inline: 7px; }
-}
-@media (max-width: 1020px) {
-  #Bot .bot-studio-link { display: inline-block; position: static; margin-top: 12px; }
 }
 @media print { #Bot { display: none; } }

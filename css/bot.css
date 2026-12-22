@@ -40,8 +40,8 @@
 #Bot #botChat #botClear { background: none; border: 0; color: var(--muted); padding-inline: 6px; }
 #Bot #botChat #botStop { color: var(--orange); }
 #Bot .bot-heading { margin-bottom: 14px; gap: 12px; }
-#Bot #botVoicePicker { margin-left: auto; }
-#Bot #botModel { margin: 0; }
+#Bot #botChat .bot-heading h3 { margin-right: auto; }
+#Bot #botChat #botSettings select { background: white; }
 #Bot .bot-face svg { width: 83px; }
 #Bot .bot-screen { grid-template-columns: 136px minmax(0,1fr); }
 #Bot #botChat #botIntro { color: #e2f3df; font-size: clamp(16px, 1.5vw, 20px); margin-block: auto; max-width: 39em; }

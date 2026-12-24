@@ -1,0 +1,9 @@
+.eb-portfolio .claudia-feature .lil-bot-art { background: #21182e; }
+.eb-portfolio .claudia-feature .lil-bot-art img {
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+}
+.eb-portfolio .claudia-feature .lil-bot-copy { align-self: center; }

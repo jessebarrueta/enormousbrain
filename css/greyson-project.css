@@ -1,0 +1,7 @@
+.eb-portfolio .greyson-feature { background: #f3f7e9; scroll-margin-top: 96px; }
+.eb-portfolio .greyson-artwork { min-width: 0; align-self: center; background: #c5e9db; }
+.eb-portfolio .greyson-feature .lil-bot-art { min-height: 0; }
+.eb-portfolio .greyson-feature .lil-bot-art img { height: auto; aspect-ratio: 16 / 9; object-fit: contain; mix-blend-mode: normal; }
+.eb-portfolio .greyson-scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-top: 4px; }
+.eb-portfolio .greyson-scenes img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.eb-portfolio .greyson-feature .lil-bot-copy { align-self: center; }

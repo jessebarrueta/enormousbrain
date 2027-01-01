@@ -1,0 +1,137 @@
+.eb-portfolio .roblox-games {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--studio-line);
+  border-radius: 14px;
+  background: var(--studio-panel);
+}
+
+.games-bar, .games-bar h3, .games-controls:not([hidden]), .games-picker, .games-bar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.games-bar {
+  justify-content: space-between;
+  padding: 10px 16px 10px 24px;
+  border-bottom: 1px solid var(--studio-line);
+  color: var(--studio-ink);
+}
+.games-bar h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+.games-bar button {
+  flex: none;
+  justify-content: center;
+  padding: 4px 12px 4px 6px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--studio-muted);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+.games-bar .games-arrow {
+  width: 44px;
+  border-radius: 50%;
+  border-color: var(--studio-line);
+  padding: 0;
+  color: var(--studio-ink);
+}
+.games-bar button:hover { color: var(--studio-ink); background: var(--studio-stage); }
+.games-bar button[aria-pressed="true"] {
+  border-color: var(--studio-orange);
+  color: var(--studio-ink);
+  background: var(--studio-pale-orange);
+}
+.games-picker img { width: 42px; height: 30px; border-radius: 5px; object-fit: cover; }
+.games-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Keep the shared controls in view when following a game's original URL. */
+.eb-portfolio .roblox-games .selected-project[id] {
+  scroll-margin-top: 185px;
+  border: 0;
+  border-radius: 0;
+}
+.eb-portfolio .roblox-games[aria-roledescription] article { touch-action: pan-y pinch-zoom; }
+.eb-portfolio .roblox-games article[hidden] { display: none; }
+.eb-portfolio .roblox-games .lil-bot-art:focus-visible { outline-offset: -5px; }
+.eb-portfolio .roblox-games .lil-bot-copy { align-self: center; padding: clamp(22px, 2.5vw, 34px); }
+.eb-portfolio .roblox-games .selected-project-topline { margin-bottom: 16px; }
+.eb-portfolio .roblox-games .selected-project-lede { line-height: 1.4; margin: 8px 0 12px; }
+.eb-portfolio .roblox-games .lil-bot-links { margin-top: 20px; }
+.eb-portfolio .roblox-games .lil-bot-note { margin: 14px 0 0; line-height: 1.5; }
+.eb-portfolio .plunk-feature .lil-bot-art { background: #bee7ff; }
+.eb-portfolio .plunk-feature .lil-bot-art img {
+  aspect-ratio: 1672 / 941;
+  object-position: center;
+  mix-blend-mode: normal;
+}
+
+@media (min-width: 821px) {
+  .eb-portfolio .plunk-feature { grid-template-columns: 55% 45%; }
+}
+@media (min-width: 821px) and (max-width: 1110px) {
+  .eb-portfolio .plunk-feature { grid-template-columns: 1fr 1fr; }
+  .eb-portfolio .roblox-games .lil-bot-copy h3 { font-size: 2.15rem; }
+  .eb-portfolio .roblox-games .lil-bot-copy > p { line-height: 1.5; }
+  .eb-portfolio .plunk-feature .lil-bot-art img { height: auto; }
+}
+@media (max-width: 990px) {
+  .games-picker button { padding: 4px; }
+  .games-picker span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .games-picker img { width: 46px; height: 34px; }
+}
+@media (max-width: 820px) {
+  .eb-portfolio .roblox-games .selected-project[id] { scroll-margin-top: 165px; }
+  .eb-portfolio .plunk-feature .lil-bot-art img { height: auto; }
+}
+@media (max-width: 540px) {
+  .games-bar { padding: 8px 6px 8px 12px; }
+  .games-bar h3 { font-size: .95rem; gap: 5px; }
+  .games-bar h3 svg { width: 22px; }
+  .games-controls:not([hidden]), .games-picker { gap: 2px; }
+  .games-picker img { width: 32px; height: 32px; }
+  .games-bar .games-arrow { width: 38px; border-color: transparent; }
+  .eb-portfolio .roblox-games .lil-bot-copy { padding: 20px; }
+  .eb-portfolio .roblox-games .lil-bot-copy h3 { font-size: 2rem; }
+  .eb-portfolio .roblox-games .lil-bot-copy > p { line-height: 1.5; }
+  .eb-portfolio .roblox-games .selected-project-lede { font-size: 1.1rem; }
+  .eb-portfolio .roblox-games .selected-project-topline { margin-bottom: 12px; gap: 4px; }
+}
+@media (max-width: 400px) {
+  .games-bar h3 svg { display: none; }
+  .games-picker img { width: 28px; height: 28px; }
+  .games-bar .games-arrow { width: 32px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .roblox-games[aria-roledescription] article:not([hidden]) { animation: show-game .22s ease-out; }
+  @keyframes show-game { from { opacity: .6; transform: translateX(6px); } }
+}
+@media print {
+  .games-controls:not([hidden]) { display: none; }
+  .eb-portfolio .roblox-games article[hidden] { display: grid; }
+}

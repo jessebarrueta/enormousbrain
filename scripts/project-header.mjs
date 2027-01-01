@@ -1,8 +1,8 @@
 // Framework-independent, static masthead. Consumers ship the rendered HTML and
 // identical eb-brand.css / eb-brand.js copies so no cross-site request is needed.
 export const projects = [
-  ['plunk', 'PLUNK! Towers', '/#PLUNK-Towers', 'Build a song one block at a time on Roblox'],
-  ['greyson', 'Greyson Land', '/#Greyson-Land', 'A playground for Rex and plush friends on Roblox'],
+  ['plunk', 'PLUNK! Towers', '/#PLUNK-Towers', 'Build a song on Roblox'],
+  ['greyson', 'Greyson Land', '/#Greyson-Land', 'A plushie playground on Roblox'],
   ['claudia', 'Claudia’s Claw Machine', '/#Claudias-Claw-Machine', 'A plush-toy escape game on Roblox'],
   ['amp', 'Amp Playground', '/amp-playground/', 'Guitar effects & plug-ins'],
   ['vocal', 'Vocal Playground', '/vocal-playground/', 'Vocal tuning, synth & vocoder'],
